@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  
+  <!-- SEO & Optimization -->
+  <title>OmniTool Pro | World-Class Multi-Tools & Document SaaS</title>
+  <meta name="description" content="Access 60+ premium browser-side document, image, PDF, text, development, and calculation tools. Fast, secure, client-side only processing, modern minimal design.">
+  <meta name="keywords" content="PDF tools, image compressor, Rich Text Editor, EMI calculator, JWT decoder, JSON formatter, online tools, web application">
+  
+  <!-- Open Graph -->
+  <meta property="og:title" content="OmniTool Pro | World-Class Multi-Tools SaaS">
+  <meta property="og:description" content="Access 60+ production-grade browser tools. Entirely secure browser-side processing, beautiful responsive layout.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?q=80&w=1200&auto=format&fit=crop">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="styles.css">
+  
+  <!-- FontAwesome + Lucide CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <!-- Dynamic PDF, Image, Charts, Editors Styles (pre-loaded or lazy) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/quill@2.0.0/dist/quill.snow.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.css">
+</head>
+<body>
+
+  <!-- Sticky Glassmorphic Navbar -->
+  <nav class="navbar glass-panel">
+    <div class="container">
+      <a href="#" class="logo" id="nav-logo">
+        <svg width="28" height="28" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+        </svg>
+        <span>OmniTool Pro</span>
+      </a>
+      
+      <div class="nav-search">
+        <i data-lucide="search"></i>
+        <input type="text" id="global-search" placeholder="Search 60+ modern tools...">
+        <span class="search-shortcut">Ctrl K</span>
+      </div>
+      
+      <div class="nav-actions">
+        <button class="nav-btn" id="theme-toggle" title="Toggle theme">
+          <i data-lucide="sun" class="theme-icon-light"></i>
+          <i data-lucide="moon" class="theme-icon-dark" style="display: none;"></i>
+        </button>
+        <button class="nav-btn" id="favorites-nav-btn" title="View Favorites">
+          <i data-lucide="star"></i>
+        </button>
+        <a href="#workspace" class="btn-primary" id="launch-dashboard-btn">
+          <span>Go to Dashboard</span>
+          <i data-lucide="arrow-right"></i>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- BACKGROUND GLOWS -->
+  <div class="blob-glow blob-1"></div>
+  <div class="blob-glow blob-2"></div>
+
+  <!-- LANDING PAGE SHELL -->
+  <main class="landing-page" id="landing-page">
+    <!-- Hero Section -->
+    <section class="hero container">
+      <div class="hero-badge">
+        <i data-lucide="sparkles"></i>
+        <span>Entirely Client-Side Browser Processing</span>
+      </div>
+      <h1 class="hero-title">
+        The Ultimate <span>All-in-One</span> Developer & Document SaaS
+      </h1>
+      <p class="hero-description">
+        Merge PDFs, edit rich documents, compress images, run calculations, format code, and compile text instantly. No server uploads. 100% private and secure.
+      </p>
+      
+      <div class="hero-ctas">
+        <a href="#workspace" class="btn-primary">
+          <span>Explore Sandbox</span>
+          <i data-lucide="layout-dashboard"></i>
+        </a>
+        <a href="#faq" class="btn-secondary">
+          <span>How it works</span>
+          <i data-lucide="help-circle"></i>
+        </a>
+      </div>
+
+      <!-- Statistics Bar -->
+      <div class="stats-grid glass-panel" style="border-radius: var(--border-radius-lg); padding: 24px; border: 1px solid var(--glass-border);">
+        <div class="stat-card">
+          <div class="stat-number" data-count="60">60+</div>
+          <div class="stat-label">Dynamic Premium Tools</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-count="100">100%</div>
+          <div class="stat-label">Privacy & Browser Security</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-count="0">0ms</div>
+          <div class="stat-label">Server Delay / Instant Runs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">Offline</div>
+          <div class="stat-label">Full PWA Capability</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Category filters and Dashboard Group -->
+    <section class="container tools-section" id="tools-directory">
+      <div class="category-filter-bar">
+        <div class="filter-tabs" id="filter-tabs">
+          <button class="filter-tab active" data-category="all">All Tools</button>
+          <button class="filter-tab" data-category="pdf">PDF Tools</button>
+          <button class="filter-tab" data-category="doc">Word & Documents</button>
+          <button class="filter-tab" data-category="image">Image Editors</button>
+          <button class="filter-tab" data-category="calc">Calculators</button>
+          <button class="filter-tab" data-category="text">Text Tools</button>
+          <button class="filter-tab" data-category="dev">Developer Core</button>
+        </div>
+        <div style="font-size: 0.9rem; color: var(--text-secondary-hsl);" id="total-tools-count">
+          Showing 60 tools
+        </div>
+      </div>
+
+      <!-- Dynmically Rendered Cards Grid grouped by category -->
+      <div id="categories-container">
+        <!-- Rendered by app.js -->
+        <div class="skeleton" style="height: 300px; width: 100%; margin-bottom: 24px;"></div>
+        <div class="skeleton" style="height: 300px; width: 100%;"></div>
+      </div>
+    </section>
+
+    <!-- Premium Feature Highlights -->
+    <section class="features-section container" id="features">
+      <div class="section-header">
+        <h2>Built with Core SaaS Tech</h2>
+        <p>OmniTool Pro uses heavy browser-side libraries compiled with modern WASM and JavaScript to achieve raw processing speeds.</p>
+      </div>
+      
+      <div class="features-grid">
+        <div class="feature-card glass-card">
+          <div class="feature-icon-wrapper">
+            <i data-lucide="shield-check"></i>
+          </div>
+          <h3>Bank-Grade Local Security</h3>
+          <p>Files never leave your system. Your data, code, PDFs, and images are processed completely in memory, guaranteeing total privacy.</p>
+        </div>
+        
+        <div class="feature-card glass-card">
+          <div class="feature-icon-wrapper">
+            <i data-lucide="zap"></i>
+          </div>
+          <h3>Sub-Millisecond Speeds</h3>
+          <p>Utilizes multi-threaded browser rendering, hardware-accelerated canvas grids, and memory pools for blazing performance.</p>
+        </div>
+
+        <div class="feature-card glass-card">
+          <div class="feature-icon-wrapper">
+            <i data-lucide="layers"></i>
+          </div>
+          <h3>Offline Enabled PWA</h3>
+          <p>Fully installable on desktop, Android, and iOS. Once cached, run all documents, text, calculations, and conversions without internet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Accordion -->
+    <section class="faq-section container" id="faq">
+      <div class="section-header">
+        <h2>Frequently Answered Queries</h2>
+        <p>Everything you need to know about our browser-side document platform.</p>
+      </div>
+      
+      <div class="faq-grid">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Are my uploaded PDF and Image files secure?</span>
+            <i data-lucide="chevron-down" class="faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Absolutely. OmniTool Pro does not have a backend server for file processing. All tools use client-side APIs (like pdf-lib, Web Canvas, and jsPDF) meaning all operations happen instantly inside your own browser tab. Zero bytes are uploaded to the cloud.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Can I use the site offline?</span>
+            <i data-lucide="chevron-down" class="faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            <p>Yes. The platform is configured as a Progressive Web App (PWA). Once you visit the site, it caches all core structures and tools, letting you merge PDFs, calculate EMIs, or convert JSON entirely offline.</p>
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How does the local storage backup work?</span>
+            <i data-lucide="chevron-down" class="faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            <p>For tools like the Word & Document Editor, the text is automatically written to your browser's local storage. This preserves your writing even if you refresh or close the browser tab. You can clear it anytime with a single click.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Modern Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <a href="#" class="logo">
+              <svg width="32" height="32" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m8 3 4 8 5-5 5 15H2L8 3z"/>
+              </svg>
+              <span>OmniTool Pro</span>
+            </a>
+            <p>The developer and document powerhouse in your pocket. 100% serverless, private, and lightning fast.</p>
+            <div class="footer-socials">
+              <a href="#" class="footer-social-btn"><i class="fab fa-twitter"></i></a>
+              <a href="#" class="footer-social-btn"><i class="fab fa-github"></i></a>
+              <a href="#" class="footer-social-btn"><i class="fab fa-discord"></i></a>
+            </div>
+          </div>
+          
+          <div class="footer-column">
+            <h4>Quick Categories</h4>
+            <div class="footer-links">
+              <a href="#workspace?category=pdf">PDF Modifiers</a>
+              <a href="#workspace?category=doc">Document Editors</a>
+              <a href="#workspace?category=image">Image Operations</a>
+              <a href="#workspace?category=calc">Financial Calculators</a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h4>Developer tools</h4>
+            <div class="footer-links">
+              <a href="#workspace?category=dev">Formatters & Minifiers</a>
+              <a href="#workspace?category=dev">JWT Decoder</a>
+              <a href="#workspace?category=dev">Base64 Converter</a>
+              <a href="#workspace?category=dev">Regex Tester</a>
+            </div>
+          </div>
+
+          <div class="footer-column">
+            <h4>Platform Details</h4>
+            <div class="footer-links">
+              <a href="#privacy">Privacy Guard</a>
+              <a href="#terms">Usage License</a>
+              <a href="#about">Our Core Mission</a>
+              <a href="#contact">Bug Reports</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="footer-bottom">
+          <p>&copy; 2026 OmniTool Pro. Built for developers and creators. All rights reserved.</p>
+          <div style="display: flex; gap: 24px;">
+            <a href="#terms">Terms</a>
+            <a href="#privacy">Privacy</a>
+            <a href="#cookies">Cookies</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- DASHBOARD WORKSPACE SHELL -->
+  <main class="workspace-page" id="workspace-page">
+    <div class="dashboard-shell">
+      <!-- Collapsible Navigation Sidebar -->
+      <aside class="sidebar" id="dashboard-sidebar">
+        <div class="sidebar-menu-group">
+          <div class="sidebar-menu-title">Control Room</div>
+          <a href="#" class="sidebar-nav-item" id="sidebar-home-btn">
+            <i data-lucide="home"></i>
+            <span>Landing Page</span>
+          </a>
+          <button class="sidebar-nav-item" id="sidebar-collapse-btn">
+            <i data-lucide="menu"></i>
+            <span>Collapse Menu</span>
+          </button>
+        </div>
+
+        <div class="sidebar-menu-group">
+          <div class="sidebar-menu-title">Toolboxes</div>
+          <a href="#workspace?category=pdf" class="sidebar-nav-item" data-sidebar-cat="pdf">
+            <i data-lucide="file-plus"></i>
+            <span>PDF Toolbox</span>
+          </a>
+          <a href="#workspace?category=doc" class="sidebar-nav-item" data-sidebar-cat="doc">
+            <i data-lucide="file-text"></i>
+            <span>Document Lab</span>
+          </a>
+          <a href="#workspace?category=image" class="sidebar-nav-item" data-sidebar-cat="image">
+            <i data-lucide="image"></i>
+            <span>Image Studio</span>
+          </a>
+          <a href="#workspace?category=calc" class="sidebar-nav-item" data-sidebar-cat="calc">
+            <i data-lucide="calculator"></i>
+            <span>Calculator Grid</span>
+          </a>
+          <a href="#workspace?category=text" class="sidebar-nav-item" data-sidebar-cat="text">
+            <i data-lucide="type"></i>
+            <span>Text Alchemist</span>
+          </a>
+          <a href="#workspace?category=dev" class="sidebar-nav-item" data-sidebar-cat="dev">
+            <i data-lucide="terminal"></i>
+            <span>Dev Playground</span>
+          </a>
+        </div>
+
+        <div class="sidebar-menu-group" style="margin-top: auto;">
+          <div class="sidebar-menu-title" id="favorites-group-title">My Favorites</div>
+          <div id="sidebar-favorites-list" style="display: flex; flex-direction: column; gap: 4px;">
+            <!-- Rendered by app.js -->
+            <div style="font-size: 0.8rem; color: var(--text-secondary-hsl); padding-left: 12px; font-style: italic;">No favorites added yet.</div>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Active Workspace Frame -->
+      <section class="workspace-frame" id="workspace-frame">
+        <div class="workspace-header">
+          <div class="workspace-title-group">
+            <h1 id="active-tool-title">Choose a Toolbox</h1>
+            <p id="active-tool-description">Select any workspace from the sidebar to launch interactive operations.</p>
+          </div>
+          <div class="workspace-actions">
+            <button class="btn-secondary" id="active-tool-fav-btn">
+              <i data-lucide="star"></i>
+              <span>Favorite</span>
+            </button>
+            <button class="btn-secondary" id="active-tool-share-btn">
+              <i data-lucide="share-2"></i>
+              <span>Share Tool</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Mount point for dynamic browser-side tools -->
+        <div id="active-tool-workspace" class="glass-panel" style="border-radius: var(--border-radius-lg); padding: 32px; min-height: 500px; border: 1px solid var(--glass-border);">
+          <!-- Filled on demand by router -->
+          <div class="text-center" style="display:flex; flex-direction:column; align-items:center; justify-content:center; height: 100%; min-height: 400px; gap: 20px;">
+            <i data-lucide="layout-dashboard" style="width: 64px; height: 64px; color: hsl(var(--primary-hsl), 0.3);"></i>
+            <h3>Welcome to OmniTool Workspace</h3>
+            <p style="color: var(--text-secondary-hsl); max-width: 420px;">Choose one of the 6 core categories in the sidebar or search above to load a fully functioning browser tool suite.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- MODAL CONTAINER SYSTEM -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-container glass-panel">
+      <div class="modal-header">
+        <h3 id="modal-title">Modal Title</h3>
+        <button class="modal-close-btn" id="modal-close-btn">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="modal-body">
+        <!-- Dynmically replaced -->
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATIONS CONTAINER -->
+  <div class="toast-container" id="toast-container"></div>
+
+  <!-- Javascript Library CDNs -->
+  <!-- ChartJS for financial charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <!-- PDF.js via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script>
+    // Set worker src directly
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+  </script>
+  <!-- PDF-Lib via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/pdf-lib/dist/pdf-lib.min.js"></script>
+  <!-- jsPDF via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <!-- Quill Editor via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/quill@2.0.0/dist/quill.js"></script>
+  <!-- docx Library via CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/docx@8.2.4/build/index.umd.min.js"></script>
+  <!-- CropperJS via CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.1/cropper.min.js"></script>
+  <!-- QRCode Gen CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+
+  <!-- Lucide Icons Rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/lucide@0.321.0/dist/umd/lucide.min.js"></script>
+
+  <!-- App Core JS and modular Toolboxes -->
+  <script src="js/tools/pdf.js"></script>
+  <script src="js/tools/doc.js"></script>
+  <script src="js/tools/image.js"></script>
+  <script src="js/tools/calc.js"></script>
+  <script src="js/tools/text.js"></script>
+  <script src="js/tools/dev.js"></script>
+  <script src="js/app.js"></script>
+
+</body>
+</html>
